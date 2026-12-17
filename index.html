@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>StudySprint 3.0 — Your study command centre</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div><strong>StudySprint 3.0</strong><small>Study with direction.</small></div>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span>◫</span> Dashboard</button>
+        <button class="nav-link" data-view="planner"><span>▦</span> Planner</button>
+        <button class="nav-link" data-view="syllabus"><span>▤</span> My syllabus</button>
+        <button class="nav-link" data-view="revisions"><span>↻</span> Revisions</button>
+        <button class="nav-link" data-view="exams"><span>◷</span> Exams</button>
+        <button class="nav-link" data-view="focus"><span>⏱</span> Focus studio</button>
+        <button class="nav-link" data-view="history"><span>☷</span> Study history</button>
+        <button class="nav-link" data-view="insights"><span>▥</span> Insights</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-note"><span class="live-dot"></span><span>Saved on this device</span></div>
+        <button class="nav-link" data-view="settings"><span>⚙</span> Settings & data</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div><div class="eyebrow" id="todayLabel">YOUR STUDY SPACE</div><div class="top-title" id="pageTitle">Dashboard</div></div>
+        <div class="top-actions"><span class="today-pill" id="datePill"></span><button class="primary-btn small" id="quickAddBtn">＋ Add session</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR PROGRESS, AT A GLANCE</p><h1>Make today count<span class="accent">.</span></h1><p class="muted">Small, consistent sessions add up. Let's keep moving.</p></div>
+          <div class="quote-card"><span class="quote-mark">“</span><p id="dailyQuote">Progress is built one focused session at a time.</p><small>YOUR STUDY REMINDER</small></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-label">STUDY TIME · LAST 7 DAYS</div><div class="stat-value" id="weeklyHours">0h 0m</div><div class="stat-foot" id="weeklySessions">0 study sessions</div><div class="stat-icon blue">◷</div></article>
+          <article class="stat-card"><div class="stat-label">TOPIC PROGRESS</div><div class="stat-value" id="topicProgress">0%</div><div class="stat-foot" id="topicProgressText">0 of 0 topics completed</div><div class="stat-icon green">✓</div></article>
+          <article class="stat-card"><div class="stat-label">UPCOMING EXAM</div><div class="stat-value" id="examCountdown">—</div><div class="stat-foot" id="examCountdownText">Add an exam to begin</div><div class="stat-icon orange">▣</div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-head"><div><h2>Smart alerts</h2><p class="muted">Things that may need your attention</p></div><span class="tag">LIVE</span></div><div id="alertsList" class="alerts-list"></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Coming up</h2><p class="muted">Your next planned tasks</p></div><button class="text-btn" data-go="planner">View planner →</button></div><div id="upcomingList" class="compact-list"></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-planner">
+        <div class="section-heading"><div><p class="eyebrow">PLAN YOUR WORK</p><h1>Study planner</h1><p class="muted">Schedule topics, manage your day and keep missed tasks visible.</p></div><button class="primary-btn" id="addTaskBtn">＋ Schedule a topic</button></div>
+        <div class="toolbar"><div class="filter-group"><button class="filter-btn active" data-task-filter="all">All tasks</button><button class="filter-btn" data-task-filter="today">Today</button><button class="filter-btn" data-task-filter="upcoming">Upcoming</button><button class="filter-btn" data-task-filter="overdue">Overdue</button><button class="filter-btn" data-task-filter="done">Completed</button></div><input class="search-input" id="taskSearch" placeholder="Search tasks…" aria-label="Search tasks"></div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section class="view" id="view-syllabus">
+        <div class="section-heading"><div><p class="eyebrow">BUILD YOUR SYLLABUS</p><h1>My syllabus</h1><p class="muted">Organise subjects, chapters and topics. Add your own structure.</p></div><button class="primary-btn" id="addSubjectBtn">＋ Add subject</button></div>
+        <div id="syllabusList" class="syllabus-list"></div>
+      </section>
+
+      <section class="view" id="view-revisions">
+        <div class="section-heading"><div><p class="eyebrow">MAKE IT STICK</p><h1>Revision centre</h1><p class="muted">Track revision sessions and keep important topics in sight.</p></div><button class="primary-btn" id="addRevisionBtn">＋ Add revision</button></div>
+        <div class="stats-grid mini-stats">
+          <article class="stat-card"><div class="stat-label">DUE NOW</div><div class="stat-value" id="revisionDue">0</div><div class="stat-foot">Revisions due or overdue</div></article>
+          <article class="stat-card"><div class="stat-label">COMPLETED</div><div class="stat-value" id="revisionDone">0</div><div class="stat-foot">Revision sessions completed</div></article>
+          <article class="stat-card"><div class="stat-label">IMPORTANT TOPICS</div><div class="stat-value" id="importantCount">0</div><div class="stat-foot">Marked high priority</div></article>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h2>Revision schedule</h2><p class="muted">Mark a revision complete or reschedule it.</p></div></div><div id="revisionList" class="task-list"></div></div>
+      </section>
+
+      <section class="view" id="view-exams">
+        <div class="section-heading"><div><p class="eyebrow">KNOW YOUR DEADLINES</p><h1>Exams</h1><p class="muted">Keep exam dates and preparation status in one place.</p></div><button class="primary-btn" id="addExamBtn">＋ Add exam</button></div>
+        <div id="examList" class="exam-grid"></div>
+      </section>
+
+      <section class="view" id="view-focus">
+        <div class="section-heading"><div><p class="eyebrow">FOCUS WITH INTENTION</p><h1>Focus studio</h1><p class="muted">Start a Pomodoro or stopwatch session and automatically add your study time to history.</p></div></div>
+        <div class="focus-layout">
+          <article class="panel focus-panel">
+            <div class="focus-mode-switch"><button class="filter-btn active" id="pomodoroMode">Pomodoro</button><button class="filter-btn" id="stopwatchMode">Stopwatch</button></div>
+            <div class="timer-display" id="timerDisplay" aria-live="polite">25:00</div><div class="timer-status" id="timerStatus">Ready for a focus session</div>
+            <div class="timer-progress"><div id="timerProgress"></div></div>
+            <div class="timer-controls"><button class="primary-btn" id="timerStart">Start focus</button><button class="secondary-btn" id="timerPause" disabled>Pause</button><button class="secondary-btn" id="timerFinish" disabled>Finish & save</button><button class="secondary-btn" id="timerBreak" hidden>Start break</button><button class="text-btn" id="timerReset">Reset</button></div>
+            <div class="pomodoro-settings" id="pomodoroSettings"><label>Focus minutes<input type="number" id="focusMinutes" min="1" max="180" value="25"></label><label>Break minutes<input type="number" id="breakMinutes" min="1" max="60" value="5"></label></div>
+            <p class="tiny muted">Break time is not counted as study time. Finish & save records the focus time completed so far.</p>
+          </article>
+          <article class="panel focus-details"><h2>What are you working on?</h2><p class="muted">Link this session to a syllabus subject or enter a custom one.</p>
+            <label class="focus-field">Subject<select id="focusSubject" class="form-control"><option value="">Choose a subject</option></select></label>
+            <label class="focus-field">Link an existing chapter<select id="focusChapterLink" class="form-control"><option value="">Choose a chapter (optional)</option></select></label>
+            <label class="focus-field">Or write a custom chapter<input id="focusChapter" class="form-control" placeholder="e.g. Integrals"></label>
+            <label class="focus-field">Link an existing topic<select id="focusTopicLink" class="form-control"><option value="">Choose a topic (optional)</option></select></label>
+            <label class="focus-field">Or write a custom topic<input id="focusTopic" class="form-control" placeholder="e.g. Exercise 7.8"></label>
+            <label class="focus-field">Or custom subject<input id="focusCustomSubject" class="form-control" placeholder="Enter a subject if it isn't listed"></label>
+            <label class="focus-field">Confidence after session<select id="focusConfidence" class="form-control"><option value="3">3 · Okay</option><option value="1">1 · Very low</option><option value="2">2 · Low</option><option value="4">4 · Good</option><option value="5">5 · Very confident</option></select></label>
+            <div class="focus-tip"><strong>Quick tip</strong><span>Set one clear task before you start. Completed focus time appears in Study history and your weekly dashboard.</span></div>
+          </article>
+        </div>
+        <article class="panel focus-log"><div class="panel-head"><div><h2>Recent focus sessions</h2><p class="muted">Sessions saved from Focus studio.</p></div><button class="text-btn" data-go="history">Full history →</button></div><div id="focusRecent" class="compact-list"></div></article>
+      </section>
+      <section class="view" id="view-history">
+        <div class="section-heading"><div><p class="eyebrow">YOUR CONSISTENCY</p><h1>Study history</h1><p class="muted">Review, edit or remove recorded study sessions.</p></div><button class="primary-btn" id="historyAddBtn">＋ Add session</button></div>
+        <div class="toolbar"><input class="search-input wide-search" id="historySearch" placeholder="Search subject or notes…" aria-label="Search study history"><select id="historySubject" class="select-input"><option value="">All subjects</option></select></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Subject</th><th>Duration</th><th>Confidence</th><th>Notes</th><th>Actions</th></tr></thead><tbody id="historyTable"></tbody></table></div><div id="historyEmpty" class="empty-state hidden">No study sessions yet. Add your first session to get started.</div></div>
+      </section>
+
+      <section class="view" id="view-insights">
+        <div class="section-heading"><div><p class="eyebrow">UNDERSTAND YOUR PROGRESS</p><h1>Study insights</h1><p class="muted">Subject and chapter study time, confidence focus areas and weekly goal progress — all in one place.</p></div></div>
+        <div class="stats-grid mini-stats">
+          <article class="stat-card"><div class="stat-label">LAST 7 DAYS</div><div class="stat-value" id="insightWeekHours">0h 0m</div><div class="stat-foot" id="insightWeekSessions">0 sessions</div></article>
+          <article class="stat-card"><div class="stat-label">WEEKLY GOAL</div><div class="stat-value" id="insightGoalPct">0%</div><div class="progress-track"><div class="progress-fill" id="insightGoalBar"></div></div><div class="stat-foot" id="insightGoalText">0 hours completed</div></article>
+          <article class="stat-card"><div class="stat-label">WEEKLY TARGET</div><div class="stat-value"><span id="insightGoalHours">10</span><small> hrs</small></div><div class="stat-foot">Change in Settings & data</div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-head"><div><h2>Study time by subject</h2><p class="muted">Minutes recorded in the last 7 days</p></div><span class="tag">THIS WEEK</span></div><div id="insightSubjectChart" class="bar-chart"></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Weakest subject</h2><p class="muted">Based on average confidence ratings this week</p></div></div><div id="insightWeakSubject" class="weak-subject"></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Study time by chapter</h2><p class="muted">Chapter-level time from linked or custom session entries</p></div></div><div id="insightChapterChart" class="bar-chart"></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Weekly goal progress</h2><p class="muted">Your recorded study time compared with your target</p></div></div><div class="insight-goal-wrap"><div class="insight-goal-ring" id="insightGoalRing"><span id="insightGoalRingText">0%</span></div><div><strong id="insightGoalDetail">0 of 10 hours</strong><p class="muted" id="insightGoalRemaining">10 hours remaining</p></div></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-heading"><div><p class="eyebrow">YOUR PREFERENCES</p><h1>Settings & data</h1><p class="muted">Set your weekly goal and manage your StudySprint data.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel"><h2>Weekly study goal</h2><p class="muted">Choose a realistic target for each week.</p><form id="goalForm" class="form-stack"><label>Weekly target (hours)<input type="number" id="goalInput" min="1" max="168" required></label><button class="primary-btn" type="submit">Save goal</button></form></article>
+          <article class="panel"><h2>Backup your data</h2><p class="muted">Export a backup file or restore a previous StudySprint backup on this device.</p><div class="button-row"><button class="secondary-btn" id="exportBtn">↓ Export backup</button><label class="secondary-btn file-label">↑ Import backup<input type="file" id="importInput" accept="application/json"></label></div><p class="tiny muted">Your data stays in this browser unless you export it.</p></article>
+          <article class="panel danger-panel"><h2>Reset app data</h2><p class="muted">This permanently clears StudySprint data stored in this browser.</p><button class="danger-btn" id="resetBtn">Reset all data</button></article>
+          <article class="panel"><h2>About StudySprint</h2><p class="muted">A free, local-first study planner. No account or paid API required.</p><div class="about-list"><span>Version</span><strong>1.0 · Starter build</strong><span>Storage</span><strong>This browser / device</strong><span>Connection</span><strong>Works offline</strong></div></article>
+        </div>
+      </section>
+
+      <footer class="footer">StudySprint 3.0 <span>·</span> Built for steady progress, not perfect days.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><p class="eyebrow">STUDYSPRINT</p><h2 id="modalTitle">Add details</h2></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
