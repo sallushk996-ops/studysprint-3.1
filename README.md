@@ -1,57 +1,134 @@
-# StudySprint 3.0 — Starter build
+StudySprint 3.1 🚀
 
-A responsive, local-first study planner built with plain HTML, CSS and JavaScript.
+An All-in-One Study Planning and Exam Preparation System
 
-## Run it
-1. Extract the ZIP.
-2. Open the `StudySprint` folder in Acode (or VS Code).
-3. Open `index.html` in a browser to use the app.
-4. For the best experience on a laptop, use Chrome or Edge.
+StudySprint 3.1 is a student-focused web application designed to make exam preparation more organised, manageable, and measurable.
 
-No build step, account, API key, server, or paid service is required. After the files have been opened once, the app itself does not need an internet connection. The optional Google Fonts import in `style.css` falls back to system fonts offline.
+The project was developed to address a problem experienced by students: having to manage study schedules, subjects, chapters, study sessions, focus time, and progress across multiple separate tools.
 
-## Included in StudySprint 3.0
-- Responsive dashboard for tablet and laptop.
-- Study-session form with date, subject, minutes, confidence rating and notes.
-- Saved study history with edit, delete, search and subject filtering.
-- Weekly study total, weekly goal progress, subject time chart and weakest-confidence subject.
-- Dynamic alerts for subject inactivity, goal progress and overdue tasks.
-- Custom subjects, branches, chapters and topics.
-- Topic completion and important-topic marking.
-- Planner tasks with date, time, duration, priority, status, search and filters.
-- Revision centre. Completing a syllabus topic automatically schedules three starter revisions (5, 9 and 18 days later); these can be edited or deleted.
-- Exam list and countdown.
-- Focus Studio with Pomodoro and stopwatch modes.
-- Link focus sessions to an existing syllabus subject or a custom subject, with optional chapter/topic and confidence rating.
-- Completed focus sessions are saved to Study history and included in weekly totals and subject charts.
-- Active timer state is stored locally; elapsed time is calculated from timestamps so switching tabs or briefly leaving the browser does not make the timer drift.
-- JSON export/import and reset controls.
+StudySprint brings these activities together in one connected platform.
 
-## Storage and limitations
-Data is saved in the browser's `localStorage` on the current device and browser profile. It does not automatically sync between your tablet and laptop. Use Settings & data → Export backup to move data between devices, then Import backup on the other device. Clearing browser data may erase the app data, so export backups periodically.
+✨ Features
 
-The app does not currently send reliable notifications while the browser is closed. Alerts are shown inside the dashboard when you open the app.
+1. Study Organisation
 
-## Files
-- `index.html` — app structure
-- `style.css` — responsive styling
-- `script.js` — app logic and local storage
+- Organise study activities around subjects and chapters.
+- Use existing entries or enter custom details where supported.
+- Structure study preparation into manageable units.
 
-## Focus Studio notes
-- Pomodoro focus duration can be adjusted from 1 to 180 minutes; break duration is configurable from 1 to 60 minutes.
-- Stopwatch counts elapsed focus time.
-- Use Finish & save to add a session to your study history. Reset discards the active timer without saving.
-- The browser must remain open for the timer display to update; the saved timestamp lets it catch up when you return.
+2. Study Tracking
 
-## Next development stage
-Test the core flows on the tablet first. Then we can add a stronger timetable generator, calendar view, more flexible spaced-revision intervals, and optional cloud sync if the competition requirements allow it.
+- Record study sessions.
+- Track the subject and time spent studying.
+- Record confidence ratings.
+- View and manage saved study history.
 
-## StudySprint 3.0 3.0 — Insights update
+3. Insights Page
 
-The Insights page keeps detailed analytics separate from the main dashboard. It includes:
-- Study time by subject over the last 7 days.
-- Study time by chapter when a chapter is linked or entered in a study session.
-- Weakest subject based on the lowest average confidence rating recorded during the last 7 days.
-- Weekly study-goal progress and remaining hours.
+- Subject-wise study-time analytics.
+- Chapter-wise study-time analytics.
+- Weakest-subject identification based on confidence ratings.
+- Weekly study-goal progress.
 
-When adding or editing a manual study session, users can link an existing subject, chapter and topic from their syllabus, or enter custom names. Session analytics use the saved subject and chapter names. Existing browser data uses the same local storage key and is preserved.
+4. Focus Studio
+
+Two focus modes are available:
+
+Pomodoro Timer
+
+- Set focus and break durations.
+- Start, pause, and resume focus sessions.
+
+Stopwatch
+
+- Track open-ended study sessions.
+- Start, pause, and resume the stopwatch.
+
+Additional capabilities:
+
+- Link focus sessions to existing subjects and chapters or enter custom details.
+- Save completed focus sessions to study history.
+
+🛠️ Technologies Used
+
+- HTML
+- CSS
+- JavaScript
+- Browser Local Storage
+
+🚀 How to Run StudySprint
+
+StudySprint is a browser-based project. You do not need to install a separate application or create an account to run the local version.
+
+Option 1: Open using a browser
+
+1. Download the StudySprint 3.1 ZIP file.
+2. Extract the ZIP file.
+3. Open the extracted project folder.
+4. Locate "index.html".
+5. Double-click "index.html" or right-click and select Open with → Chrome (or another browser).
+6. StudySprint should open in your browser.
+
+Option 2: Open using Acode
+
+1. Download the ZIP file to your device.
+2. Extract it using your file manager.
+3. Open Acode.
+4. Select the extracted StudySprint 3.1 project folder.
+5. Open "index.html".
+6. Use Acode's Preview option to run the application.
+
+Option 3: Open using VS Code
+
+1. Download and extract the ZIP file.
+2. Open Visual Studio Code.
+3. Select File → Open Folder.
+4. Choose the extracted StudySprint 3.1 folder.
+5. Open "index.html".
+6. Run it using a browser or a local development extension such as Live Server.
+
+💾 Data Storage
+
+StudySprint uses browser Local Storage to save study information locally.
+
+- No login or signup is required.
+- Data is stored in the browser on the device being used.
+- Data does not automatically synchronise across different devices or browsers.
+- Clearing browser data may remove saved StudySprint information.
+
+🌐 Live Demo
+
+[Insert your StudySprint 3.1 GitHub Pages link here]
+
+📁 Project Structure
+
+StudySprint-3.1/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+
+🎯 Project Objective
+
+The objective of StudySprint is to bring study organisation, time tracking, focus sessions, and progress insights into one connected experience.
+
+Rather than functioning as just another timetable or study-hours tracker, it aims to support students throughout their exam preparation process.
+
+🏆 Development Initiative
+
+StudySprint was developed as part of the IAIB initiative by upGrad School of Technology.
+
+Participants were provided with three problem statements and asked to select one. StudySprint was my selected problem statement, and I developed this project as a new solution for the challenge.
+
+🤖 AI and Development Tools Disclosure
+
+AI assistance and development tools were used during the development process for coding support, debugging, and project refinement.
+
+The project was assembled and tested using the development tools and browser preview environment.
+
+👩‍💻 Project Version
+
+StudySprint 3.1
+
+Plan. Focus. Track. Improve.
